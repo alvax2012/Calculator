@@ -26,6 +26,7 @@ namespace Calculator
                     btn.Click += NumberButton_Click;
                 }
             }
+            btnSign.Click += btnSign_Click;
             btnDot.Click += btnDot_Click;
             btnAdd.Click += OperationButton_Click;
             btnSubtract.Click += OperationButton_Click;
@@ -121,6 +122,20 @@ namespace Calculator
             
             currentOperation = btn.Text;
             isNewNumber = true;
+        }
+
+        // Кнопка "±"
+        private void btnSign_Click(object sender, EventArgs e)
+        {
+            // Начало ввода: готовим ввод отрицательного числа
+            if (textBoxDisplay.Text == "0")
+            {
+                textBoxDisplay.Text = "-0";
+                isNewNumber = false;   // цифры будут заменять ноль, сохраняя минус
+                return;
+            }
+
+            ToggleSign();
         }
 
         // ========== КНОПКА "=" ==========
@@ -263,6 +278,17 @@ namespace Calculator
                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
             InitializeCalculator();
         }
+
+        // Вспомогательный метод: меняет знак текста на дисплее
+        private void ToggleSign()
+        {
+            string text = textBoxDisplay.Text;
+            
+            textBoxDisplay.Text = text.StartsWith("-") ? text.Substring(1) : "-" + text;
+
+            
+        }
+
 
     }
 }

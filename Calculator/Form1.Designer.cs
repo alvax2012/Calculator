@@ -58,6 +58,7 @@ namespace Calculator
             this.panel1 = new System.Windows.Forms.Panel();
             this.button1 = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
+            this.btnSign = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -360,12 +361,26 @@ namespace Calculator
             this.label1.TabIndex = 0;
             this.label1.Text = "Калькулятор";
             // 
+            // btnSign
+            // 
+            this.btnSign.BackColor = System.Drawing.SystemColors.WindowFrame;
+            this.btnSign.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnSign.Font = new System.Drawing.Font("Nirmala UI", 21.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSign.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.btnSign.Location = new System.Drawing.Point(138, 168);
+            this.btnSign.Name = "btnSign";
+            this.btnSign.Size = new System.Drawing.Size(58, 51);
+            this.btnSign.TabIndex = 27;
+            this.btnSign.Text = "±";
+            this.btnSign.UseVisualStyleBackColor = false;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.Silver;
             this.ClientSize = new System.Drawing.Size(271, 478);
+            this.Controls.Add(this.btnSign);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.Lbl_1);
             this.Controls.Add(this.btnHistory);
@@ -422,6 +437,7 @@ namespace Calculator
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button button1;
+        private Button btnSign;
     }
 }
 
