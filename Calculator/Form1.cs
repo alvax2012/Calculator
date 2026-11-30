@@ -26,6 +26,7 @@ namespace Calculator
                     btn.Click += NumberButton_Click;
                 }
             }
+            btnDot.Click += btnDot_Click;
             btnAdd.Click += OperationButton_Click;
             btnSubtract.Click += OperationButton_Click;
             btnMultiply.Click += OperationButton_Click;
@@ -117,7 +118,7 @@ namespace Calculator
                 previousValue = currentValue;
             }
 
-            // ВАЖНО: устанавливаем операцию ПОСЛЕ проверки условия!
+            
             currentOperation = btn.Text;
             isNewNumber = true;
         }
@@ -154,7 +155,7 @@ namespace Calculator
                     case "-":
                         result = previousValue - currentValue;
                         break;
-                    case "*":
+                    case "x":
                         result = previousValue * currentValue;
                         break;
                     case "/":
